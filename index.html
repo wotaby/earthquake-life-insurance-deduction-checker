@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生命保険料控除・地震保険料控除 節税額チェッカー（令和8年分・23歳未満特例対応）</title>
+<meta name="description" content="生命保険料控除・地震保険料控除の控除額と実質節税額を試算。令和8・9年分の23歳未満扶養親族6万円特例、新旧契約併用の有利判定、年末調整の転記ガイド付き。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>生命保険料控除・地震保険料控除<br>節税額チェッカー</h1>
+<p class="lead">年末調整の保険料控除申告書づくりに。所得税・住民税の控除額と、実際にいくら税金が安くなるかを試算します（令和8年分・参考目安 2026年12月時点）。</p>
+
+<section class="card" aria-labelledby="h-basic">
+<h2 id="h-basic">1. 年収・扶養</h2>
+<label>給与収入（年額・円）<input id="gross" type="number" inputmode="numeric" min="0" step="1"></label>
+<label>その他の所得控除：所得税用（社会保険料など・円）<input id="otherIT" type="number" inputmode="numeric" min="0" step="1"></label>
+<label>その他の所得控除：住民税用（円）<input id="otherRT" type="number" inputmode="numeric" min="0" step="1"></label>
+<p class="note">プリセット：社会保険料を収入の15%として入力 <small>（参考目安 2026年12月時点）</small>
+<button type="button" id="preset">目安を入力</button></p>
+<label class="check"><input id="under23" type="checkbox"> 23歳未満の扶養親族がいる（令和8・9年分の特例）</label>
+</section>
+
+<section class="card" aria-labelledby="h-ins">
+<h2 id="h-ins">2. 年間の支払保険料（円）</h2>
+<label>一般生命保険料（新契約）<input id="lifeNew" type="number" inputmode="numeric" min="0" step="1"></label>
+<label>一般生命保険料（旧契約）<input id="lifeOld" type="number" inputmode="numeric" min="0" step="1"></label>
+<label>介護医療保険料（新契約）<input id="careNew" type="number" inputmode="numeric" min="0" step="1"></label>
+<label>個人年金保険料（新契約）<input id="pensionNew" type="number" inputmode="numeric" min="0" step="1"></label>
+<label>個人年金保険料（旧契約）<input id="pensionOld" type="number" inputmode="numeric" min="0" step="1"></label>
+<label>地震保険料<input id="eq" type="number" inputmode="numeric" min="0" step="1"></label>
+<label>旧長期損害保険料<input id="oldLt" type="number" inputmode="numeric" min="0" step="1"></label>
+<p class="note">同一契約に地震保険料と旧長期損害保険料の両方がある場合は、どちらか一方の選択適用です。</p>
+</section>
+
+<section class="card result" aria-live="polite" aria-labelledby="h-res">
+<h2 id="h-res">3. 判定結果</h2>
+<p class="big">合計の節税額（目安）<strong id="total">0円</strong></p>
+<p>所得税（復興特別所得税込み）<b id="itSav">0円</b> ／ 住民税<b id="rtSav">0円</b></p>
+<p id="badge23" class="badge" hidden>23歳未満の扶養親族の特例を適用中（所得税のみ。住民税は対象外）</p>
+<p id="warnOld" class="warn" hidden>新契約と旧契約の併用より「旧契約のみ」で申告したほうが控除額が大きくなる区分があります。</p>
+</section>
+
+<section class="card" aria-labelledby="h-guide">
+<h2 id="h-guide">4. 控除額の比較と申告書の転記ガイド</h2>
+<table>
+<thead><tr><th>区分</th><th>所得税</th><th>住民税</th></tr></thead>
+<tbody>
+<tr><td>一般生命保険料</td><td id="itLife">0円</td><td id="rtLife">0円</td></tr>
+<tr><td>介護医療保険料</td><td id="itCare">0円</td><td id="rtCare">0円</td></tr>
+<tr><td>個人年金保険料</td><td id="itPension">0円</td><td id="rtPension">0円</td></tr>
+<tr class="sum"><td>生命保険料控除 合計</td><td id="itLifeTotal">0円</td><td id="rtLifeTotal">0円</td></tr>
+<tr class="sum"><td>地震保険料控除 合計</td><td id="itEqTotal">0円</td><td id="rtEqTotal">0円</td></tr>
+</tbody>
+</table>
+<p class="note">所得税の控除額は申告書の「所得税の控除額」欄、住民税は市区町村の計算表に基づく額です。申告書には支払額を区分別（新・旧）に記入し、控除額は勤務先・税務署の計算に従ってください。</p>
+<pre id="copyText" hidden></pre>
+<button type="button" id="copy">結果をコピー</button>
+<button type="button" id="reset" class="sub">入力をリセット</button>
+</section>
+
+<section class="card">
+<h2>関連ツール・解説</h2>
+<ul>
+<li><a href="https://note.com/wotaby" rel="noopener">note（wotaby）：保険料控除申告書の記入見本と見直しチェックリスト</a></li>
+<li><a href="../life-insurance-need-checker/">必要保障額チェッカー</a></li>
+</ul>
+</section>
+
+<footer>
+<p>免責事項：本ツールの試算結果は<strong>参考目安（2026年12月時点）</strong>です。実際の年末調整・確定申告・住民税額は、勤務先・所轄税務署・お住まいの市区町村の計算結果をご確認ください。入力内容はこの端末のブラウザ内にのみ保存され、外部には送信されません。</p>
+</footer>
+</main>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
